@@ -1,0 +1,82 @@
+% ============================================================
+% 通用中文技术书导言区（XeLaTeX 编译：xelatex -shell-escape main.tex）
+% 用法：\input{preamble} 放到 main.tex 里，按需注释/切换下面带【选】的开关
+% ============================================================
+
+\documentclass[11pt,openany,fontset=fandol]{ctexbook}
+
+% ---------- 中文字体 ----------
+% 默认用 TeX Live 自带的 fandol（不依赖系统字体，换机器也能编译），已写在 documentclass 选项里；
+% 若在 preamble 里再 \ctexset{fontset=...} 会报 "Only one fontset can be loaded" 
+% 【选】要精细控制字形时改用系统字体（Noto/思源，Linux 上一般已装）：
+% \ctexset{fontset=none}   % 换字体集要先在 documentclass 里去掉 fontset 选项
+% \setCJKmainfont{Noto Serif CJK SC}
+% \setCJKsansfont{Noto Sans CJK SC}
+% \setCJKmonofont{Noto Sans Mono CJK SC}
+
+\usepackage{amsmath,amssymb}
+\usepackage{amsthm}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Termes}
+\setmathfont{TeX Gyre Termes Math}
+
+\usepackage[a4paper,margin=2.5cm,top=2.6cm,bottom=2.6cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs,array,multirow,longtable}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parskip}{0.25em}
+\linespread{1.2}
+\setlength{\emergencystretch}{3em}   % 中文夹行内公式时防止冲出边界
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\leftmark}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ---------- 代码 ----------
+% 首选 minted（语法着色好、缩进可靠），必须 -shell-escape
+\usepackage{minted}
+\usemintedstyle{vs}          % 关键字蓝 / 类型青 / 注释绿，可换 friendly、tango、manni
+\newminted[code]{cpp}{fontsize=\small,breaklines=true,tabsize=4,frame=none,
+                     autogobble=true,xleftmargin=2em,linenos=false}
+% 纯文本、shell、python 等再各配一个：
+% \newminted[txt]{text}{fontsize=\small,breaklines=true,frame=none,autogobble=true,xleftmargin=2em,linenos=false}
+% \newminted[sh]{bash}{fontsize=\small,breaklines=true,frame=none,autogobble=true,xleftmargin=2em,linenos=false}
+%
+% 没有 pygments / 不能 shell-escape 时退回 listings（注意：XeLaTeX 下单独成行的 { } 会被排到
+% 行外，属于已知顽疾，能上 minted 就别用 listings）：
+% \usepackage{listings}
+% \lstset{basicstyle=\ttfamily\small,breaklines=true,columns=fullflexible,
+%         keepspaces=true,showstringspaces=false,numbers=none}
+
+% ---------- 图与图题 ----------
+% 手工编号版（与原书编号严格一致时用这个，最省心）
+\newcommand{\figcap}[2]{\par\smallskip{\centering\small 图 #1\quad #2\par}}
+\newcommand{\figimg}[4][0.6]{%
+  \begin{center}\includegraphics[width=#1\linewidth]{#2}\end{center}%
+  \figcap{#3}{#4}}
+
+% 自动编号版（译文重新编号时用这个，需要 \captionof）
+% \usepackage{caption}
+% \newcommand{\figimg}[3][0.6]{\begin{figure}[htbp]\centering
+%   \includegraphics[width=#1\linewidth]{#2}\caption{#3}\end{figure}}
+
+% ---------- 表 ----------
+\newcommand{\tabhead}[1]{\textbf{#1}}
+
+% ---------- 定理类 ----------
+\newtheorem{theorem}{定理}[chapter]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{例}
+
+% ---------- 常用 ----------
+\newcommand{\bigO}{\mathcal{O}}
+% 注意：ctex 已经占用了 \code，自定义行内代码宏换个名字
+\newcommand{\inlinecode}[1]{\texttt{#1}}

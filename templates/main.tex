@@ -1,0 +1,21 @@
+% 骨架模板：先补齐 preamble.tex 与 chapters/ch01.tex，再按实际书籍追加章节。
+\input{preamble}
+
+\title{书名（中译）}
+\author{原作者}
+\date{}
+
+\begin{document}
+\frontmatter
+\maketitle
+\tableofcontents
+
+\mainmatter
+\include{chapters/ch01}
+% \include{chapters/ch02}
+% ……按章追加，每加一章就编译一次，始终保持 main.pdf 可编译、0 错误
+
+\backmatter
+% \include{chapters/appendix}
+
+\end{document}
