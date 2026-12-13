@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Runtime outputs
+*.log
+*.aux
+*.out
+*.toc
+*.synctex.gz
+environment_preflight.json
+preflight.json
+
+# Local credentials and temporary files
+.env
+.env.*
+*token*
+*secret*
+
+# Build artifacts
+build/
+dist/
